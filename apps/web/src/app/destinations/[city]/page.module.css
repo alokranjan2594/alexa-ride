@@ -1,0 +1,24 @@
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
+  align-items: start;
+  gap: clamp(2.5rem, 6vw, 6rem);
+}
+
+.title {
+  font-size: var(--heading);
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.intro {
+  max-width: 58ch;
+  margin-block: 1.25rem 2rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 55rem) {
+  .columns {
+    grid-template-columns: 1fr;
+  }
+}
