@@ -1,0 +1,52 @@
+.section {
+  padding-block: var(--section);
+}
+
+.white {
+  background: var(--white);
+}
+
+.mist {
+  background: var(--mist);
+}
+
+.pine {
+  background: var(--pine);
+  color: var(--white);
+}
+
+.milestone {
+  background: var(--milestone);
+}
+
+.inner {
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem 3rem;
+  margin-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.header:last-child {
+  margin-bottom: 0;
+}
+
+.title {
+  max-width: 18ch;
+  font-size: var(--heading);
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.intro {
+  max-width: 46ch;
+  margin-top: 0.9rem;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
