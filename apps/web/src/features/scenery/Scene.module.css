@@ -1,0 +1,98 @@
+/* Zero specificity, so a parent can size and place the scene in any load order. */
+:where(.scene) {
+  --road-height: 13%;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.sun {
+  position: absolute;
+  top: 14%;
+  right: 16%;
+  width: clamp(4rem, 9vw, 8rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+}
+
+.layer {
+  position: absolute;
+  bottom: calc(var(--road-height) - 1px);
+  left: 0;
+  height: var(--land-height, calc(100% - var(--road-height)));
+}
+
+/* Set --pan on a parent to slide the layers by different amounts. */
+.still {
+  width: 100%;
+  transform: translateX(calc(var(--pan, 0) * var(--depth) * 1%)) scale(1.12);
+  transform-origin: bottom;
+  transition: transform 900ms var(--ease);
+}
+
+.far {
+  --depth: 1;
+}
+
+.middle {
+  --depth: 2.2;
+}
+
+.near {
+  --depth: 4.5;
+}
+
+.looping {
+  aspect-ratio: 8 / 1;
+  will-change: transform;
+  animation: pass 60s linear infinite;
+}
+
+/* The delays start each loop with its landmark on the right, clear of the headline. */
+.looping.far {
+  animation-delay: -70s;
+  animation-duration: 160s;
+}
+
+.looping.middle {
+  animation-delay: -55s;
+  animation-duration: 70s;
+}
+
+.looping.near {
+  animation-duration: 26s;
+}
+
+@keyframes pass {
+  to {
+    transform: translateX(-33.3333%);
+  }
+}
+
+.road {
+  position: absolute;
+  inset: auto 0 0;
+  height: var(--road-height);
+  border-top: 5px solid #dfe5e4;
+  background: var(--road);
+}
+
+.lane {
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: calc(100% + 120px);
+  height: 5px;
+  background: repeating-linear-gradient(90deg, var(--milestone) 0 60px, transparent 60px 120px);
+}
+
+.laneMoving {
+  will-change: transform;
+  animation: lane 420ms linear infinite;
+}
+
+@keyframes lane {
+  to {
+    transform: translateX(-120px);
+  }
+}
