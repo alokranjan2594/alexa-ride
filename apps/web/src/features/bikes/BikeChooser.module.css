@@ -1,0 +1,128 @@
+.chooser {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+}
+
+.options {
+  display: grid;
+  align-content: center;
+  gap: 0.35rem;
+}
+
+.legend {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.option {
+  position: relative;
+  display: grid;
+  padding: 0.9rem 1.3rem;
+  border-radius: 20px;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+
+.option:hover {
+  background: var(--mist);
+}
+
+.option:has(:checked) {
+  background: var(--pine);
+  color: var(--white);
+}
+
+.option:has(:focus-visible) {
+  outline: 3px solid var(--pine);
+  outline-offset: 3px;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.name {
+  font-size: var(--text-xl);
+  font-stretch: 120%;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+/* Opens by growing one grid row, so the height animates smoothly. */
+.more {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows 350ms var(--ease),
+    opacity 250ms,
+    visibility 350ms;
+}
+
+.more > span {
+  overflow: hidden;
+}
+
+.option:has(:checked) .more {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  min-height: clamp(18rem, 40vw, 33rem);
+  overflow: hidden;
+  border-radius: 36px;
+  transition: background-color 500ms;
+}
+
+.stage[data-type='scooter'] {
+  background: #a9e3da;
+}
+
+.stage[data-type='commuter'] {
+  background: #ffd87a;
+}
+
+.stage[data-type='cruiser'] {
+  background: #ffb695;
+}
+
+.stage[data-type='adventure'] {
+  background: #9fd0ee;
+}
+
+.bike {
+  width: 78%;
+  animation: rollIn 700ms var(--ease);
+}
+
+@keyframes rollIn {
+  from {
+    opacity: 0;
+    transform: translateX(-60%);
+  }
+}
+
+@media (max-width: 50rem) {
+  .chooser {
+    grid-template-columns: 1fr;
+  }
+
+  .stage {
+    order: -1;
+    min-height: 16rem;
+  }
+
+  .bike {
+    width: 72%;
+  }
+}
