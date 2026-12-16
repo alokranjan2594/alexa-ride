@@ -1,0 +1,17 @@
+.form {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 30rem;
+  padding: clamp(1.5rem, 3vw, 2.25rem);
+  border-radius: 28px;
+  background: var(--white);
+  color: var(--ink);
+}
+
+.status {
+  font-weight: 600;
+}
+
+.status:empty {
+  display: none;
+}
