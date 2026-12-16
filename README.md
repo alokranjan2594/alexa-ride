@@ -89,7 +89,7 @@ Destination pages target natural phrases such as bike rental in Manali, scooty o
 - Expiry of unanswered requests. A pending request holds its dates until someone declines or cancels it.
 
 ## Deployment
-**Website (Vercel):** set the project's Root Directory to `apps/web`, and set `NEXT_PUBLIC_SITE_URL` and `API_URL`. Both are read at build time.
+**Website (Vercel):** `vercel.json` builds `apps/web`, so leave the project's Root Directory empty. Set `NEXT_PUBLIC_SITE_URL` and `API_URL` in Vercel. Both are read at build time.
 
 **API (any Node host):** from the top folder run `npm ci`, `npm run build -w api`, `npm run db:migrate`, then `npm start -w api`. Set `DATABASE_URL`, `NODE_ENV=production`, `PLATFORM_FEE_PAISE` and `TRUST_PROXY`. `TRUST_PROXY` must match the proxies in front of the API, or all visitors share one rate limit.
 
