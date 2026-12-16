@@ -1,15 +1,44 @@
-# Alexa Ride — Next.js marketplace starter
-Responsive, SEO-oriented Next.js App Router frontend for an asset-light two-wheeler rental marketplace connecting travellers with independent local rental providers.
+# Alexa Ride
+An asset-light two-wheeler rental marketplace connecting travellers with independent local rental providers.
+
+| Folder | What it is |
+| --- | --- |
+| `apps/web` | Next.js website |
+| `apps/api` | NestJS API with PostgreSQL and Prisma |
 
 ## Run locally
+Requires Node.js 22.12 or later and Docker.
+
 ```bash
 npm install
-cp .env.example .env.local
+cp apps/api/.env.example apps/api/.env
+cp apps/web/.env.example apps/web/.env.local
+npm run db:up
+npm run db:migrate
+npm run db:seed
 npm run dev
 ```
-Open http://localhost:3000. Set NEXT_PUBLIC_SITE_URL to the verified canonical domain before deployment.
+The website is at http://localhost:3000 and the API at http://localhost:4000/api. The website forwards `/api` to the API, so http://localhost:3000/api/health should return `{"status":"ok"}`.
 
-## Routes
+Without Docker, create the `alexa_ride` and `alexa_ride_test` databases yourself and set both URLs in `apps/api/.env`. The migration enables the `btree_gist` extension, so the database user must be allowed to do that.
+
+To create an admin, set `ADMIN_EMAIL` and `ADMIN_PASSWORD` in `apps/api/.env` and run `npm run db:seed` again.
+
+## Scripts
+Run these from the top folder.
+
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Start the website and API with live reload |
+| `npm run build` | Build both for production |
+| `npm run lint` / `npm run typecheck` | Check both apps |
+| `npm test` | Test the API against `TEST_DATABASE_URL`, which it wipes. Run `npm run db:migrate:test` first |
+| `npm run db:up` / `npm run db:down` | Start or stop PostgreSQL in Docker |
+| `npm run db:migrate` | Apply database migrations |
+| `npm run db:seed` | Add the destinations, and the admin if set |
+| `npm run db:migrate:dev -w api` | Create a migration after editing `schema.prisma` |
+
+## Website routes
 - / — landing page and demo destination/date search
 - /destinations/manali
 - /destinations/rishikesh
@@ -17,12 +46,29 @@ Open http://localhost:3000. Set NEXT_PUBLIC_SITE_URL to the verified canonical d
 - /destinations/pushkar
 - /sitemap.xml and /robots.txt
 
-## Architecture direction
-Use a modular monolith with Next.js, PostgreSQL and Prisma. Domain modules: auth, partners, fleet, search, bookings, admin. See docs/ARCHITECTURE.md.
+## API
+All paths start with `/api`. Login uses an httpOnly session cookie. Money is in paise; dates look like `2026-12-19` and both days count.
 
-Core entities to implement: User, Role, Partner, PartnerDocument, Vehicle, AvailabilitySlot, PricingRule, Booking, BookingStatusHistory, BookingFeeLedger, PaymentAttempt, Refund, Payout, Review, SupportTicket, AuditLog and Notification.
+| Method and path | Who | What it does |
+| --- | --- | --- |
+| GET `/health` | Anyone | Check the API and database |
+| POST `/auth/register`, `/auth/login`, `/auth/logout` | Anyone | Accounts |
+| GET `/auth/me` | Logged in | Current user |
+| GET `/destinations` | Anyone | List destinations |
+| GET `/vehicles?destination=&pickup=&return=&category=` | Anyone | Available vehicles |
+| POST `/partner-enquiries` | Anyone | Register interest with an email |
+| POST `/partners`, GET `/partners/me` | Logged in | Apply as a partner, see status |
+| GET, POST `/partners/me/vehicles`; PATCH `/partners/me/vehicles/:id` | Verified partner | Manage vehicles |
+| GET `/partners/me/bookings` | Partner | Bookings for their vehicles |
+| POST `/bookings` with an `Idempotency-Key` header | Logged in | Request a booking |
+| GET `/bookings` | Logged in | Own bookings |
+| POST `/bookings/:id/confirm` | Verified partner | Accept a request |
+| POST `/bookings/:id/decline` | Partner | Refuse a request |
+| POST `/bookings/:id/cancel` | Traveller or partner | Cancel |
+| GET `/admin/partner-enquiries`, `/admin/partners` | Admin | Review enquiries and applications |
+| PATCH `/admin/partners/:id` | Admin | Verify, reject or suspend a partner |
 
-The proposed ₹50 platform fee must be configurable and recorded in a booking ledger, not hardcoded into UI. Store money as integer paise with currency code. Prevent overlapping reservations transactionally and use idempotency keys.
+Categories: `SCOOTER`, `COMMUTER`, `CRUISER`, `ADVENTURE`. See docs/ARCHITECTURE.md for the design.
 
 ## Security and launch gates
 - Server-side authorization on every protected operation.
@@ -35,8 +81,16 @@ The proposed ₹50 platform fee must be configurable and recorded in a booking l
 ## SEO
 Destination pages target natural phrases such as bike rental in Manali, scooty on rent in Rishikesh, motorcycle rental in Udaipur, bike on rent in Pushkar and self-drive two-wheeler rental India. Publish genuinely useful destination guides. Do not fabricate inventory, reviews, prices or provider counts.
 
-## Demo limitations
-This is a frontend starter. Authentication, live inventory, partner/admin portals, database, booking confirmation, payments, notifications and operational verification are not connected. Search and partner forms are demo interactions. Sample content is not live inventory or pricing.
+## Not built yet
+- The website still uses its demo search and partner form. The API is ready for them, but they are not connected.
+- Payments, refunds and payouts. The ₹50 platform fee is recorded in a ledger, not collected.
+- Partner documents, reviews, support tickets and notifications.
+- Email verification and password reset.
+- Expiry of unanswered requests. A pending request holds its dates until someone declines or cancels it.
 
 ## Deployment
-Import this GitHub repository into Vercel as a Next.js project. Build command: npm run build. Configure environment variables, verify routes and SEO, then attach a verified domain. The domain shown in .env.example is a placeholder and must be verified before use.
+**Website (Vercel):** set the project's Root Directory to `apps/web`, and set `NEXT_PUBLIC_SITE_URL` and `API_URL`. Both are read at build time.
+
+**API (any Node host):** from the top folder run `npm ci`, `npm run build -w api`, `npm run db:migrate`, then `npm start -w api`. Set `DATABASE_URL`, `NODE_ENV=production`, `PLATFORM_FEE_PAISE` and `TRUST_PROXY`. `TRUST_PROXY` must match the proxies in front of the API, or all visitors share one rate limit.
+
+The domain in `apps/web/.env.example` is a placeholder and must be verified before use.
