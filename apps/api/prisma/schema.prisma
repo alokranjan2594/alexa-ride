@@ -1,0 +1,192 @@
+generator client {
+  provider            = "prisma-client"
+  output              = "../src/generated/prisma"
+  importFileExtension = "js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Role {
+  USER
+  ADMIN
+}
+
+enum PartnerStatus {
+  PENDING
+  VERIFIED
+  REJECTED
+  SUSPENDED
+}
+
+enum VehicleCategory {
+  SCOOTER
+  COMMUTER
+  CRUISER
+  ADVENTURE
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  DECLINED
+  CANCELLED
+}
+
+enum FeeEntryType {
+  ASSESSED
+  REVERSED
+}
+
+model User {
+  id           String   @id @default(uuid()) @db.Uuid
+  email        String   @unique
+  name         String
+  passwordHash String
+  role         Role     @default(USER)
+  createdAt    DateTime @default(now()) @db.Timestamptz(3)
+  updatedAt    DateTime @updatedAt @db.Timestamptz(3)
+
+  sessions       Session[]
+  partner        Partner?
+  bookings       Booking[]
+  bookingChanges BookingStatusHistory[]
+  auditLogs      AuditLog[]
+}
+
+model Session {
+  id        String   @id @default(uuid()) @db.Uuid
+  /// SHA-256 of the cookie value; the raw token is never stored.
+  tokenHash String   @unique
+  userId    String   @db.Uuid
+  expiresAt DateTime @db.Timestamptz(3)
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+model Destination {
+  id    String @id @default(uuid()) @db.Uuid
+  slug  String @unique
+  name  String
+  state String
+
+  partners Partner[]
+  vehicles Vehicle[]
+}
+
+/// Interest registered through the public form on the landing page.
+model PartnerEnquiry {
+  id        String   @id @default(uuid()) @db.Uuid
+  email     String   @unique
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+}
+
+model Partner {
+  id            String        @id @default(uuid()) @db.Uuid
+  userId        String        @unique @db.Uuid
+  destinationId String        @db.Uuid
+  businessName  String
+  phone         String
+  status        PartnerStatus @default(PENDING)
+  createdAt     DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt     DateTime      @updatedAt @db.Timestamptz(3)
+
+  user        User        @relation(fields: [userId], references: [id])
+  destination Destination @relation(fields: [destinationId], references: [id])
+  vehicles    Vehicle[]
+
+  @@index([status])
+}
+
+model Vehicle {
+  id                 String          @id @default(uuid()) @db.Uuid
+  partnerId          String          @db.Uuid
+  destinationId      String          @db.Uuid
+  category           VehicleCategory
+  name               String
+  registrationNumber String          @unique
+  dailyRatePaise     Int
+  depositPaise       Int
+  currency           String          @default("INR") @db.Char(3)
+  isListed           Boolean         @default(true)
+  createdAt          DateTime        @default(now()) @db.Timestamptz(3)
+  updatedAt          DateTime        @updatedAt @db.Timestamptz(3)
+
+  partner     Partner     @relation(fields: [partnerId], references: [id])
+  destination Destination @relation(fields: [destinationId], references: [id])
+  bookings    Booking[]
+
+  @@index([partnerId])
+  @@index([destinationId, category])
+}
+
+/// The migration also adds an exclusion constraint (Booking_no_overlap) that
+/// Prisma cannot express: active bookings of one vehicle can never overlap.
+model Booking {
+  id               String        @id @default(uuid()) @db.Uuid
+  travellerId      String        @db.Uuid
+  vehicleId        String        @db.Uuid
+  /// Both dates are inclusive calendar days.
+  pickupDate       DateTime      @db.Date
+  returnDate       DateTime      @db.Date
+  status           BookingStatus @default(PENDING)
+  /// Prices are copied at booking time so later rate changes don't alter them.
+  rentalPaise      Int
+  depositPaise     Int
+  platformFeePaise Int
+  currency         String        @db.Char(3)
+  idempotencyKey   String
+  createdAt        DateTime      @default(now()) @db.Timestamptz(3)
+  updatedAt        DateTime      @updatedAt @db.Timestamptz(3)
+
+  traveller  User                   @relation(fields: [travellerId], references: [id])
+  vehicle    Vehicle                @relation(fields: [vehicleId], references: [id])
+  history    BookingStatusHistory[]
+  feeEntries BookingFeeEntry[]
+
+  @@unique([travellerId, idempotencyKey])
+  @@index([vehicleId])
+}
+
+model BookingStatusHistory {
+  id          String        @id @default(uuid()) @db.Uuid
+  bookingId   String        @db.Uuid
+  status      BookingStatus
+  changedById String        @db.Uuid
+  createdAt   DateTime      @default(now()) @db.Timestamptz(3)
+
+  booking   Booking @relation(fields: [bookingId], references: [id])
+  changedBy User    @relation(fields: [changedById], references: [id])
+
+  @@index([bookingId])
+}
+
+/// Append-only platform-fee ledger. One entry of each type per booking at most.
+model BookingFeeEntry {
+  id          String       @id @default(uuid()) @db.Uuid
+  bookingId   String       @db.Uuid
+  type        FeeEntryType
+  amountPaise Int
+  currency    String       @db.Char(3)
+  createdAt   DateTime     @default(now()) @db.Timestamptz(3)
+
+  booking Booking @relation(fields: [bookingId], references: [id])
+
+  @@unique([bookingId, type])
+}
+
+model AuditLog {
+  id        String   @id @default(uuid()) @db.Uuid
+  actorId   String   @db.Uuid
+  action    String
+  entityId  String   @db.Uuid
+  createdAt DateTime @default(now()) @db.Timestamptz(3)
+
+  actor User @relation(fields: [actorId], references: [id])
+
+  @@index([entityId])
+}
