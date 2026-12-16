@@ -1,0 +1,18 @@
+.list {
+  display: grid;
+  gap: 1.1rem;
+  max-width: 40rem;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.item svg {
+  color: #1c8a5f;
+}
