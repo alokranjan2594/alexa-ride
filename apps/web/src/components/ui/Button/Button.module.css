@@ -1,0 +1,62 @@
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: 0;
+  border-radius: 14px;
+  font-weight: 700;
+  line-height: 1.2;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    transform 180ms var(--ease),
+    box-shadow 180ms var(--ease),
+    background-color 180ms;
+}
+
+.medium {
+  min-height: 48px;
+  padding: 0.65rem 1.35rem;
+}
+
+.large {
+  min-height: 60px;
+  padding: 0.9rem 1.9rem;
+  font-size: var(--text-lg);
+}
+
+/* The coloured edge makes the button look raised; pressing pushes it down. */
+.primary {
+  background: var(--milestone);
+  color: var(--ink);
+  box-shadow: 0 4px 0 #b98200;
+}
+
+.dark {
+  background: var(--pine);
+  color: var(--white);
+  box-shadow: 0 4px 0 #041a13;
+}
+
+.plain {
+  background: var(--white);
+  color: var(--ink);
+  box-shadow: 0 4px 0 #b9cbc9;
+}
+
+.button:hover {
+  transform: translateY(-2px);
+}
+
+.primary:hover,
+.dark:hover,
+.plain:hover {
+  box-shadow: 0 6px 0 var(--edge, rgb(4 26 19 / 0.55));
+}
+
+.button:active {
+  transform: translateY(4px);
+  box-shadow: none;
+  transition-duration: 60ms;
+}
