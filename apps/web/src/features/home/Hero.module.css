@@ -1,0 +1,156 @@
+.hero {
+  margin-top: calc(-1 * var(--header-space));
+}
+
+.view {
+  position: relative;
+  height: clamp(40rem, 88svh, 56rem);
+  overflow: hidden;
+}
+
+.scene {
+  --land-height: 48%;
+  --road-height: 17%;
+  position: absolute;
+  inset: 0;
+}
+
+.scene + .scene {
+  animation: arrive 700ms ease-out;
+}
+
+@keyframes arrive {
+  from {
+    opacity: 0;
+  }
+}
+
+.bike {
+  position: absolute;
+  right: clamp(1rem, 16vw, 20rem);
+  bottom: 9.5%;
+  width: clamp(11rem, 21vw, 19rem);
+  animation: rideIn 1100ms var(--ease);
+}
+
+@keyframes rideIn {
+  from {
+    transform: translateX(-100vw);
+  }
+}
+
+.content {
+  position: relative;
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+  padding-top: calc(var(--header-space) + clamp(1.5rem, 5svh, 4rem));
+}
+
+.title {
+  max-width: 13ch;
+  font-size: var(--display);
+  font-stretch: 125%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 0.92;
+}
+
+.intro {
+  max-width: 34ch;
+  margin-top: 1.25rem;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.35;
+}
+
+.cities {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 1.5rem;
+}
+
+.legend {
+  padding: 0;
+  margin-bottom: 0.6rem;
+  font-weight: 600;
+}
+
+.stone {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  min-width: 6.4rem;
+  padding: 1.5rem 0.8rem 0.7rem;
+  border-radius: 3.2rem 3.2rem 10px 10px;
+  background: linear-gradient(var(--white) 0 0) bottom / 100% calc(100% - 0.95rem) no-repeat;
+  background-color: var(--pine);
+  font-weight: 700;
+  line-height: 1.15;
+  cursor: pointer;
+  transition:
+    transform 260ms var(--ease),
+    background-color 200ms;
+}
+
+.stone:hover {
+  transform: translateY(-5px);
+}
+
+.stone:has(:checked) {
+  background-color: var(--milestone);
+  background-image: linear-gradient(var(--pine) 0 0);
+  color: var(--white);
+  transform: translateY(-5px);
+}
+
+.stone:has(:focus-visible) {
+  outline: 3px solid var(--pine);
+  outline-offset: 3px;
+}
+
+.radio {
+  position: absolute;
+  opacity: 0;
+}
+
+.hindi {
+  padding-top: 0.25rem;
+  font-weight: 700;
+}
+
+.view .motion {
+  bottom: 4.5rem;
+}
+
+.search {
+  position: relative;
+  z-index: 2;
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin: -3.6rem auto 0;
+}
+
+@media (max-width: 64rem) {
+  .view {
+    height: clamp(45rem, 100svh, 54rem);
+  }
+}
+
+@media (max-width: 40rem) {
+  .scene {
+    --land-height: 40%;
+    --road-height: 16%;
+  }
+
+  .cities {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0.4rem;
+  }
+
+  .stone {
+    min-width: 0;
+    padding-inline: 0.2rem;
+    font-size: 0.95rem;
+  }
+}

@@ -1,0 +1,25 @@
+/* Zero specificity, so a parent can set the width in any load order. */
+:where(.bike) {
+  width: 100%;
+  overflow: visible;
+}
+
+.spinning {
+  animation: spin 500ms linear infinite;
+}
+
+.bouncing {
+  animation: bounce 640ms ease-in-out infinite alternate;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes bounce {
+  to {
+    transform: translateY(-3px);
+  }
+}

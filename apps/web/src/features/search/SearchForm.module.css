@@ -1,0 +1,20 @@
+.form {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 1rem;
+  padding: 1.25rem 1.25rem 1.5rem;
+  border-radius: 24px;
+  background: var(--white);
+  box-shadow: 0 18px 50px rgb(7 42 32 / 0.2);
+}
+
+@media (max-width: 64rem) {
+  .form {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .submit {
+    grid-column: 1 / -1;
+  }
+}

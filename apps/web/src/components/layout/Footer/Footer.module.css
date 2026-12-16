@@ -1,0 +1,77 @@
+.footer {
+  overflow: hidden;
+  padding-top: clamp(3.5rem, 7vw, 6rem);
+  background: var(--pine-deep);
+  color: var(--white);
+}
+
+.footer :focus-visible {
+  outline-color: var(--milestone);
+}
+
+.inner {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  gap: 2.5rem;
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+}
+
+.about {
+  max-width: 24ch;
+  font-size: var(--text-xl);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.group {
+  display: grid;
+  align-content: start;
+  justify-items: start;
+}
+
+.heading {
+  margin-bottom: 0.5rem;
+  color: var(--milestone);
+  font-size: var(--text-base);
+  font-weight: 700;
+}
+
+.link {
+  padding-block: 0.4rem;
+  text-decoration: none;
+}
+
+.link:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.wordmark {
+  margin-top: clamp(2rem, 5vw, 4rem);
+  color: var(--pine);
+  font-size: 15.4vw;
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.78;
+  text-align: center;
+  white-space: nowrap;
+}
+
+.legal {
+  position: relative;
+  padding: 1.1rem var(--gutter);
+  background: var(--pine-deep);
+  font-size: var(--text-sm);
+  text-align: center;
+}
+
+@media (max-width: 45rem) {
+  .inner {
+    grid-template-columns: 1fr 1fr;
+  }
+
+  .about {
+    grid-column: 1 / -1;
+  }
+}

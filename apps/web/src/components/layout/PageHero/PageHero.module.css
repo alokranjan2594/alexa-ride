@@ -1,0 +1,42 @@
+.hero {
+  position: relative;
+  min-height: clamp(34rem, 78svh, 46rem);
+  margin-top: calc(-1 * var(--header-space));
+  overflow: hidden;
+}
+
+.scene {
+  --land-height: 50%;
+  position: absolute;
+  inset: 0;
+}
+
+.bike {
+  position: absolute;
+  right: clamp(1rem, 12vw, 14rem);
+  bottom: 5%;
+  width: clamp(11rem, 20vw, 17rem);
+}
+
+.content {
+  position: relative;
+  width: min(100% - 2 * var(--gutter), var(--page));
+  margin-inline: auto;
+  padding-top: calc(var(--header-space) + clamp(2rem, 6vh, 4rem));
+}
+
+.title {
+  max-width: 15ch;
+  font-size: clamp(2.4rem, 1.2rem + 5vw, 5rem);
+  font-stretch: 125%;
+  font-weight: 800;
+  line-height: 0.98;
+}
+
+.intro {
+  max-width: 42ch;
+  margin-top: 1.1rem;
+  font-size: var(--text-lg);
+  font-weight: 500;
+  line-height: 1.4;
+}

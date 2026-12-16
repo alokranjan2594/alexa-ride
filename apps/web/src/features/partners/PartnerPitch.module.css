@@ -1,0 +1,54 @@
+.pitch {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 2rem;
+}
+
+.copy {
+  display: grid;
+  gap: 1.4rem;
+  justify-items: start;
+}
+
+.title {
+  max-width: 13ch;
+  font-size: var(--heading);
+  font-stretch: 125%;
+  font-weight: 800;
+}
+
+.text {
+  max-width: 38ch;
+  font-size: var(--text-lg);
+  line-height: 1.4;
+}
+
+/* Parked side by side, each overlapping the next. */
+.fleet {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.fleet > * {
+  grid-row: 1;
+  grid-column-end: span 2;
+}
+
+.fleet > :nth-child(1) {
+  grid-column-start: 1;
+}
+
+.fleet > :nth-child(2) {
+  grid-column-start: 2;
+}
+
+.fleet > :nth-child(3) {
+  grid-column-start: 3;
+}
+
+@media (max-width: 50rem) {
+  .pitch {
+    grid-template-columns: 1fr;
+  }
+}

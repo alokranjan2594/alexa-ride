@@ -1,0 +1,25 @@
+.grid {
+  display: grid;
+  grid-auto-columns: minmax(0, 18.7rem);
+  grid-auto-flow: column;
+  gap: clamp(1rem, 2vw, 1.75rem);
+}
+
+.grid > li {
+  display: grid;
+}
+
+@media (max-width: 60rem) {
+  .grid {
+    grid-auto-columns: min(74%, 17rem);
+    margin-inline: calc(-1 * var(--gutter));
+    padding: 0.75rem var(--gutter) 1.5rem;
+    overflow-x: auto;
+    scroll-padding-inline: var(--gutter);
+    scroll-snap-type: x mandatory;
+  }
+
+  .grid > li {
+    scroll-snap-align: start;
+  }
+}

@@ -1,0 +1,94 @@
+.ride {
+  view-timeline: --ride block;
+}
+
+.road {
+  position: relative;
+  height: clamp(8.5rem, 15vw, 12rem);
+  margin-inline: calc(50% - 50vw);
+  padding-inline: var(--gutter);
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(90deg, var(--milestone) 0 50px, transparent 50px 100px) 0 calc(100% - 20px) / 100% 4px no-repeat,
+    linear-gradient(#dfe5e4 0 0) 0 calc(100% - 42px) / 100% 4px no-repeat,
+    linear-gradient(var(--road) 0 0) bottom / 100% 42px no-repeat;
+}
+
+.runner {
+  position: absolute;
+  bottom: 12px;
+  left: var(--gutter);
+  width: calc(100% - 2 * var(--gutter));
+}
+
+.bike {
+  width: clamp(8rem, 13vw, 10.5rem);
+}
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .runner {
+      animation: ride linear both;
+      animation-timeline: --ride;
+      animation-range: entry 60% exit 10%;
+    }
+  }
+}
+
+@keyframes ride {
+  to {
+    transform: translateX(calc(100% - clamp(8rem, 13vw, 10.5rem)));
+  }
+}
+
+.steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 2rem;
+  margin-top: 2.25rem;
+}
+
+.stone {
+  display: grid;
+  place-items: center;
+  width: 3.4rem;
+  height: 3.9rem;
+  margin-bottom: 1.1rem;
+  padding-top: 0.6rem;
+  border-radius: 1.7rem 1.7rem 6px 6px;
+  background: linear-gradient(var(--milestone) 0 1.05rem, var(--white) 1.05rem);
+  color: var(--ink);
+  font-size: var(--text-xl);
+  font-weight: 800;
+  line-height: 1;
+}
+
+.title {
+  margin-bottom: 0.5rem;
+  font-size: var(--text-lg);
+  font-stretch: 110%;
+  font-weight: 800;
+}
+
+@media (max-width: 55rem) {
+  .steps {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+@media (max-width: 34rem) {
+  .steps {
+    grid-template-columns: 1fr;
+  }
+
+  .step {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1.1rem;
+  }
+
+  .stone {
+    grid-row: span 2;
+    margin: 0;
+  }
+}
