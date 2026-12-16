@@ -1,0 +1,17 @@
+.benefits {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr));
+  gap: 2rem clamp(2rem, 5vw, 4.5rem);
+}
+
+.benefits > li {
+  padding-top: 1.25rem;
+  border-top: 8px solid var(--milestone);
+}
+
+.title {
+  margin-bottom: 0.6rem;
+  font-size: var(--text-xl);
+  font-stretch: 115%;
+  font-weight: 800;
+}
