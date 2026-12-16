@@ -38,13 +38,21 @@ Run these from the top folder.
 | `npm run db:seed` | Add the destinations, and the admin if set |
 | `npm run db:migrate:dev -w api` | Create a migration after editing `schema.prisma` |
 
-## Website routes
-- / — landing page and demo destination/date search
-- /destinations/manali
-- /destinations/rishikesh
-- /destinations/udaipur
-- /destinations/pushkar
-- /sitemap.xml and /robots.txt
+## Website
+Pages: `/`, `/destinations`, `/destinations/[city]`, `/how-it-works`, `/partners` and `/faqs`.
+
+| Folder in `apps/web/src` | What goes there |
+| --- | --- |
+| `app` | One folder per page. Pages only arrange sections and set metadata |
+| `features` | Parts with one job each: search, destinations, bikes, booking, partners, home and scenery |
+| `components/ui` | Small reusable pieces, such as buttons, fields and the accordion |
+| `components/layout` | Header, footer, logo and page headers |
+| `data` | Cities, bikes, steps and FAQs |
+| `config` | Site name, navigation and the platform fee |
+| `lib` | Helpers for dates, SEO and class names |
+| `styles` | Design tokens and global styles |
+
+Each component keeps its styles beside it in a CSS module. To add a city, add it to `data/destinations.ts` and draw its scene in `features/scenery/landscapes.tsx`.
 
 ## API
 All paths start with `/api`. Login uses an httpOnly session cookie. Money is in paise; dates look like `2026-12-19` and both days count.
